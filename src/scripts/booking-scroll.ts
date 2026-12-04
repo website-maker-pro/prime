@@ -2,6 +2,7 @@ const scene = document.querySelector<HTMLElement>('.booking-scene');
 const sticky = scene?.querySelector<HTMLElement>('.booking-sticky');
 const section = scene?.querySelector<HTMLElement>('.booking-section');
 const foreground = scene?.querySelector<HTMLElement>('[data-booking-foreground]');
+const footer = document.querySelector<HTMLElement>('.site-footer');
 const preference = typeof window.matchMedia === 'function'
   ? window.matchMedia('(prefers-reduced-motion: reduce)')
   : null;
@@ -13,6 +14,7 @@ if (scene && sticky && section && foreground && stickySupported) {
   let scrollFrame = 0;
   let layoutFrame = 0;
   let sceneSize = 0;
+  let overlapSize = -1;
 
   function updateForeground() {
     scrollFrame = 0;
@@ -36,6 +38,8 @@ if (scene && sticky && section && foreground && stickySupported) {
     if (preference?.matches) {
       scene.classList.remove('is-pinned');
       scene.style.setProperty('--booking-foreground-offset', '0px');
+      scene.style.removeProperty('--booking-overlap');
+      overlapSize = -1;
       return;
     }
     scene.classList.add('is-pinned');
@@ -48,6 +52,13 @@ if (scene && sticky && section && foreground && stickySupported) {
     if (size !== sceneSize) {
       sceneSize = size;
       scene.style.setProperty('--booking-scene-size', `${size}px`);
+    }
+    const footerHeight = footer ? footer.getBoundingClientRect().height : size;
+    const footerMarginTop = footer ? (parseFloat(getComputedStyle(footer).marginTop) || 0) : 0;
+    const overlap = Math.max(0, Math.min(size, Math.floor(footerHeight + footerMarginTop) - 1));
+    if (overlap !== overlapSize) {
+      overlapSize = overlap;
+      scene.style.setProperty('--booking-overlap', `${overlap}px`);
     }
     scheduleForeground();
   }
@@ -68,6 +79,7 @@ if (scene && sticky && section && foreground && stickySupported) {
     ? new ResizeObserver(scheduleLayout)
     : null;
   observer?.observe(foreground);
+  if (footer) observer?.observe(footer);
   document.fonts?.ready.then(scheduleLayout);
   window.addEventListener('pagehide', () => {
     if (scrollFrame) cancelAnimationFrame(scrollFrame);

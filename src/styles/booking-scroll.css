@@ -1,13 +1,14 @@
 /* A second, independent pinned scene; the original hero is untouched. */
 .booking-scene {
   --booking-scene-size: 100vh;
+  --booking-overlap: var(--booking-scene-size);
   --booking-foreground-offset: 0px;
   position: relative;
   z-index: 0;
 }
 .booking-scene.is-pinned {
-  height: calc(var(--booking-scene-size) * 2);
-  margin-block-end: calc(var(--booking-scene-size) * -1);
+  height: calc(var(--booking-scene-size) + var(--booking-overlap));
+  margin-block-end: calc(var(--booking-overlap) * -1);
 }
 .booking-scene.is-pinned .booking-sticky {
   position: sticky;
