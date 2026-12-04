@@ -99,7 +99,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(90deg, #090909 0%, rgba(9,9,9,.97) 25%, rgba(9,9,9,.88) 47%, rgba(9,9,9,.67) 76%, rgba(9,9,9,.56) 100%), url('/media/prime-hero-user-provided.webp') center 50% / cover no-repeat;
+  background: linear-gradient(90deg, #090909 0%, rgba(9,9,9,.97) 25%, rgba(9,9,9,.88) 47%, rgba(9,9,9,.67) 76%, rgba(9,9,9,.56) 100%), url('/prime/media/prime-hero-user-provided.webp') center 50% / cover no-repeat;
 }
 .booking-section .booking-selected { color: #e9e9e9; }
 .booking-section .booking-social-link { color: #fff; }
@@ -125,7 +125,7 @@
   .why-section .benefit-grid { max-width: 100%; }
   .why-backdrop::after { background: linear-gradient(90deg, rgba(255,255,255,.97), rgba(255,255,255,.91) 65%, rgba(255,255,255,.84)); }
   .contacts-backdrop::after { background: rgba(216,216,214,.75); }
-  .booking-section::before { background: linear-gradient(90deg, rgba(9,9,9,.94), rgba(9,9,9,.83)), url('/media/prime-hero-user-provided.webp') 65% center / cover no-repeat; }
+  .booking-section::before { background: linear-gradient(90deg, rgba(9,9,9,.94), rgba(9,9,9,.83)), url('/prime/media/prime-hero-user-provided.webp') 65% center / cover no-repeat; }
 }
 @media (max-width: 600px) {
   .brand-logo { width: 38px; height: 38px; }

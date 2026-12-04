@@ -1,5 +1,6 @@
 ---
 import { branches, displayBranches, primaryBranchDetails } from '../config/business';
+import { assetUrl } from '../lib/asset';
 import TwoGisMap from './TwoGisMap.astro';
 import '../styles/contacts-panorama.css';
 import '../styles/contacts-compact.css';
@@ -9,7 +10,7 @@ const sharedHours = displayBranches.every((branch) => branch.hours === displayBr
 ---
 <section class="contacts-section contacts--panorama contacts--compact contacts--two-maps section-pad" id="contacts" aria-labelledby="contacts-title" data-reveal-scene>
   <div class="section-backdrop contacts-backdrop" aria-hidden="true">
-    <img src="/media/contacts-silver-background.webp" alt="" width="2688" height="1152" loading="lazy" decoding="async" />
+    <img src={assetUrl('/media/contacts-silver-background.webp')} alt="" width="2688" height="1152" loading="lazy" decoding="async" />
   </div>
   <div class="container">
     <div class="contacts-panorama-top">

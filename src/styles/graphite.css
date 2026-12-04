@@ -59,7 +59,7 @@
   left: 34%;
   background:
     linear-gradient(90deg, #1c1f21 0%, rgba(28, 31, 33, .89) 24%, rgba(28, 31, 33, .76) 57%, rgba(28, 31, 33, .72) 100%),
-    url('/media/prime-hero-user-provided.webp') center 44% / cover no-repeat;
+    url('/prime/media/prime-hero-user-provided.webp') center 44% / cover no-repeat;
   filter: grayscale(1);
 }
 .booking-section::after {
@@ -167,6 +167,6 @@
     left: 0;
     background:
       linear-gradient(90deg, rgba(28, 31, 33, .96), rgba(28, 31, 33, .86)),
-      url('/media/prime-hero-user-provided.webp') 65% center / cover no-repeat;
+      url('/prime/media/prime-hero-user-provided.webp') 65% center / cover no-repeat;
   }
 }

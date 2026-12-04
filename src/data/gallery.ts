@@ -1,3 +1,5 @@
+import { assetUrl } from '../lib/asset';
+
 export type GalleryCategory = 'men' | 'beard' | 'women' | 'color' | 'interior';
 
 export type GalleryItem = {
@@ -222,7 +224,7 @@ const colorPhotos = [
   comparisonLabel: photo.comparisonLabel as GalleryItem['comparisonLabel'],
 }));
 
-export const galleryItems: GalleryItem[] = [
+const rawGalleryItems: GalleryItem[] = [
   ...menPhotos,
   ...stylingBeardPhotos,
   ...womenPhotos,
@@ -315,3 +317,9 @@ export const galleryItems: GalleryItem[] = [
     userProvided: true,
   },
 ];
+
+export const galleryItems: GalleryItem[] = rawGalleryItems.map((item) => ({
+  ...item,
+  src: assetUrl(item.src),
+  ...(item.poster ? { poster: assetUrl(item.poster) } : {}),
+}));

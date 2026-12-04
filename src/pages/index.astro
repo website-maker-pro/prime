@@ -20,6 +20,7 @@ import BranchBookingDialog from '../components/BranchBookingDialog.astro';
 import { serviceCategories, generalPriceNote } from '../data/services';
 import { branches, business, displayBranches } from '../config/business';
 import { galleryItems } from '../data/gallery';
+import { assetUrl } from '../lib/asset';
 import siteMeta from '../config/site-meta.json';
 
 const title = 'ПРАЙМ — парикмахерская в Томске | Мужские и женские стрижки';
@@ -37,7 +38,7 @@ const socialImage = siteMeta.ogImageUrl.trim();
     <meta name="format-detection" content="telephone=no" />
     <title>{title}</title>
     {siteUrl && <link rel="canonical" href={`${siteUrl}/`} />}
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" href={assetUrl('/favicon.png')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -107,7 +108,7 @@ const socialImage = siteMeta.ogImageUrl.trim();
       </section>
       <section class="why-section section-pad" aria-labelledby="why-title" data-reveal-scene>
         <div class="section-backdrop why-backdrop" aria-hidden="true">
-          <img src="/media/prime-benefits-user-photo.webp" alt="" width="1919" height="1199" loading="lazy" decoding="async" />
+          <img src={assetUrl('/media/prime-benefits-user-photo.webp')} alt="" width="1919" height="1199" loading="lazy" decoding="async" />
         </div>
         <div class="container why-layout">
           <div class="why-title" data-reveal>
@@ -125,7 +126,7 @@ const socialImage = siteMeta.ogImageUrl.trim();
       </section>
       <section class="gallery-section gallery-section--photo section-pad" id="gallery" aria-labelledby="gallery-title" data-reveal-scene>
         <div class="section-backdrop gallery-backdrop" aria-hidden="true">
-          <img src="/media/prime-gallery-background-bpuNi9.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+          <img src={assetUrl('/media/prime-gallery-background-bpuNi9.webp')} alt="" width="1672" height="941" loading="lazy" decoding="async" />
         </div>
         <div class="container gallery-photo-content">
           <div class="section-head section-head--split" data-reveal-group>

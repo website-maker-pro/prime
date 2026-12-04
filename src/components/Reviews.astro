@@ -1,6 +1,9 @@
+---
+import { assetUrl } from '../lib/asset';
+---
 <section class="reviews-section section-pad" id="reviews" aria-labelledby="reviews-title">
   <div class="section-backdrop reviews-backdrop" aria-hidden="true">
-    <img src="/media/prime-hero-user-provided.webp" alt="" width="2048" height="1536" loading="lazy" decoding="async" />
+    <img src={assetUrl('/media/prime-hero-user-provided.webp')} alt="" width="2048" height="1536" loading="lazy" decoding="async" />
   </div>
   <div class="container reviews-layout" data-reveal-group>
     <div data-reveal>

@@ -1,5 +1,6 @@
 ---
 import { business, displayBranches } from '../config/business';
+import { assetUrl } from '../lib/asset';
 import { buildWhatsAppUrl } from '../lib/whatsapp';
 import HalftoneWordmarkFooter from './ui/halftone-wordmark-footer';
 import '../styles/footer-compact.css';
@@ -15,7 +16,7 @@ if (business.maxUrl) activeChannels.push({ label: 'MAX', href: business.maxUrl }
   <div class="container" data-reveal-group>
     <div class="footer-top">
       <div class="footer-brand" data-reveal>
-        <a class="wordmark" href="#top" aria-label="ПРАЙМ — на главную"><img class="brand-logo" src="/media/prime-emblem.png" alt="" width="48" height="48" loading="lazy" decoding="async" /><span>PRIME</span></a>
+        <a class="wordmark" href="#top" aria-label="ПРАЙМ — на главную"><img class="brand-logo" src={assetUrl('/media/prime-emblem.png')} alt="" width="48" height="48" loading="lazy" decoding="async" /><span>PRIME</span></a>
         <p>Стрижки, окрашивание и уход в Томске.</p>
       </div>
       {displayBranches.map((branch) => <section class="footer-group footer-branch" data-branch-id={branch.id} data-reveal>

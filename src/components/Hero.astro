@@ -1,12 +1,13 @@
 ---
 import { displayBranches } from '../config/business';
+import { assetUrl } from '../lib/asset';
 import { BOOKING_FALLBACK_HREF } from '../lib/booking';
 import '../styles/hero-branches.css';
 ---
 <section class="hero" aria-labelledby="hero-title">
   <figure class="hero-media">
     <img
-      src="/media/prime-hero-user-provided.webp"
+      src={assetUrl('/media/prime-hero-user-provided.webp')}
       alt="Интерьер парикмахерской ПРАЙМ: зеркала, рабочие места, чёрные кресла и светлый мраморный пол"
       width="2048"
       height="1536"
