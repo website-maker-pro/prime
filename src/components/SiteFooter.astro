@@ -1,0 +1,49 @@
+---
+import { business, displayBranches } from '../config/business';
+import { buildWhatsAppUrl } from '../lib/whatsapp';
+import HalftoneWordmarkFooter from './ui/halftone-wordmark-footer';
+import '../styles/footer-compact.css';
+const footerBackground = '#cfcfcd';
+const sharedHours = displayBranches.every((branch) => branch.hours === displayBranches[0].hours)
+  ? displayBranches[0].hours : '';
+const activeChannels: { label: string; href: string }[] = [];
+if (business.whatsappConfirmed && business.whatsappUrl) activeChannels.push({ label: 'WhatsApp', href: buildWhatsAppUrl() });
+if (business.telegramUrl) activeChannels.push({ label: 'Telegram', href: business.telegramUrl });
+if (business.maxUrl) activeChannels.push({ label: 'MAX', href: business.maxUrl });
+---
+<footer class="site-footer site-footer--wordmark site-footer--compact" style={`background: ${footerBackground};`} data-reveal-scene>
+  <div class="container" data-reveal-group>
+    <div class="footer-top">
+      <div class="footer-brand" data-reveal>
+        <a class="wordmark" href="#top" aria-label="ПРАЙМ — на главную"><img class="brand-logo" src="/media/prime-emblem.png" alt="" width="48" height="48" loading="lazy" decoding="async" /><span>PRIME</span></a>
+        <p>Стрижки, окрашивание и уход в Томске.</p>
+      </div>
+      {displayBranches.map((branch) => <section class="footer-group footer-branch" data-branch-id={branch.id} data-reveal>
+          <h3>{branch.id === 'kirova-58' ? 'Филиал на Кирова' : 'Филиал на Красноармейской'}</h3>
+          <p>{branch.addressShort}</p>
+          <a href={branch.phoneHref}>{branch.phoneDisplay}</a>
+          <a href={branch.bookingUrl} target="_blank" rel="noopener noreferrer">Онлайн-запись в {branch.bookingProvider} ↗</a>
+        </section>)}
+    </div>
+    {sharedHours && <p class="footer-hours" data-reveal>{sharedHours} · оба филиала</p>}
+    <nav class="footer-links footer-strip" aria-label="Навигация и связь в подвале" data-reveal>
+      <a href="#services">Услуги и цены</a>
+      <a href="#gallery">Наши работы</a>
+      <a href="#contacts">Контакты</a>
+      <a href="#branch-booking" data-booking-trigger aria-haspopup="dialog" aria-controls="branch-booking-dialog">Записаться</a>
+      {activeChannels.map((channel) => <a href={channel.href} target="_blank" rel="noopener noreferrer">{channel.label} ↗</a>)}
+    </nav>
+    <div class="footer-bottom" data-reveal>
+      <p>© <span id="current-year">{new Date().getFullYear()}</span> ПРАЙМ · Парикмахерская в Томске</p>
+      <p>Запись согласуется после ответа заведения.</p>
+    </div>
+  </div>
+  <HalftoneWordmarkFooter client:load wordmark="PRIME" label="" meta="" className="hwf-root--integrated"
+    columns={[]} preset="paper" palette={{ background: footerBackground, ink: '#111111', warm: '#777777' }}
+    height="clamp(160px, 30vw, 580px)" grain={0} dotGap={6} radius={80} crop={0}
+    fontFamily="'Manrope', 'Inter', sans-serif" />
+</footer>
+<script is:inline>
+  const yearNode = document.getElementById('current-year');
+  if (yearNode) yearNode.textContent = String(new Date().getFullYear());
+</script>

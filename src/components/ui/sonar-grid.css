@@ -1,0 +1,39 @@
+.sonar-grid {
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sonar-grid__canvas,
+.sonar-grid__fallback {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.sonar-grid__canvas {
+  inset-block-start: var(--sonar-grid-canvas-top, 0px);
+  z-index: 1;
+  height: var(--sonar-grid-canvas-height, 100%);
+  display: block;
+  color: var(--sonar-grid-color, currentColor);
+}
+
+.sonar-grid__fallback {
+  inset-block: 0;
+  z-index: 0;
+  color: var(--sonar-grid-color, currentColor);
+  opacity: var(--sonar-grid-base-opacity, 0.28);
+  background-image: radial-gradient(
+    circle at center,
+    currentColor 0 var(--sonar-grid-dot-radius, 1.4px),
+    transparent calc(var(--sonar-grid-dot-radius, 1.4px) + 0.55px)
+  );
+  background-position: center;
+  background-size: var(--sonar-grid-spacing, 26px) var(--sonar-grid-spacing, 26px);
+}
+
+.sonar-grid__canvas[data-ready='true'] + .sonar-grid__fallback {
+  display: none;
+}

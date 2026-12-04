@@ -1,0 +1,161 @@
+/* Readability refinements only; preserve the established visual system. */
+.services-section :is(.price-row, .price-details, .price-name, .price-value, .price-tab) {
+  min-width: 0;
+}
+
+.services-section :is(.price-name, .price-value) {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.services-section .price-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: .65rem;
+}
+
+.services-section .price-tabs .price-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 96px;
+  padding: .6rem .75rem;
+  border-radius: 18px;
+  font-size: .9rem;
+  line-height: 1.45;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.services-section .price-tabs .price-tab:last-child {
+  grid-column: 2;
+}
+
+.services-section :is(.price-note, .general-price-note, .price-category-head p) {
+  font-size: .875rem;
+}
+
+:is(.services-section, .gallery-section, .contacts-section, .booking-section) .eyebrow,
+.why-section .why-title .eyebrow {
+  font-size: .85rem;
+  line-height: 1.5;
+  letter-spacing: .13em;
+}
+
+.contacts--panorama .contacts-panorama-fact dt {
+  font-size: .875rem;
+}
+
+.contacts--panorama .contacts-panorama-fact dd {
+  font-size: 1rem;
+}
+
+.contacts--panorama .contacts-panorama-fact dd :is(.contacts-branch-link, .contacts-branch-qualifier) {
+  font-size: .875rem;
+}
+
+.contacts--panorama .contacts-panorama-details p {
+  font-size: .9rem;
+}
+
+.contacts--panorama .contacts-panorama-note,
+.contacts--panorama .contacts-panorama-info > summary {
+  font-size: .875rem;
+}
+
+.contacts--panorama .contacts-map-address p {
+  font-size: 1rem;
+}
+
+.contacts--panorama .contacts-map-address span {
+  font-size: .85rem;
+}
+
+.contacts--panorama .contacts-map-links > a:not(.btn) {
+  font-size: .875rem;
+}
+
+.site-footer .footer-top {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) minmax(0, .8fr);
+  gap: 2.5rem;
+}
+
+.site-footer :is(.footer-brand, .footer-group) {
+  min-width: 0;
+}
+
+.site-footer :is(.footer-brand p, .footer-group p, .footer-group a) {
+  font-size: .9375rem;
+}
+
+.site-footer :is(p, a) {
+  overflow-wrap: anywhere;
+}
+
+.site-footer .footer-group h3 {
+  font-size: .85rem;
+  line-height: 1.55;
+}
+
+.site-footer .footer-bottom {
+  font-size: .85rem;
+  line-height: 1.65;
+}
+
+.site-footer .footer-group [data-branch-id] > a {
+  display: block;
+}
+
+.site-footer .hwf-up {
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .services-section :is(.price-name, .price-value) {
+    font-size: .9375rem;
+  }
+
+  .services-section .price-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .services-section .price-tabs .price-tab {
+    min-height: 104px;
+    font-size: .875rem;
+  }
+
+  .services-section .price-tabs .price-tab:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - .65rem) / 2);
+  }
+
+  .contacts--panorama .contacts-panorama-fact dt {
+    font-size: .85rem;
+  }
+
+  .contacts--panorama .contacts-panorama-fact dd {
+    font-size: .9375rem;
+  }
+
+  .contacts--panorama :is(
+    .contacts-branch-link,
+    .contacts-branch-qualifier,
+    .contacts-panorama-details p,
+    .contacts-panorama-note,
+    .contacts-panorama-info > summary,
+    .contacts-map-address p,
+    .contacts-map-address span,
+    .contacts-map-links > a:not(.btn)
+  ) {
+    font-size: .875rem;
+  }
+
+  .site-footer .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.7rem 1rem;
+  }
+}

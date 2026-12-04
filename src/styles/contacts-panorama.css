@@ -1,0 +1,142 @@
+/* Contact concept 02, with a real interactive 2GIS map rather than a schematic. */
+.contacts-section.contacts--panorama { background: #d7d7d4; color: #111; }
+.contacts--panorama .contacts-backdrop::after {
+  background: linear-gradient(110deg, rgba(237,237,234,.72), rgba(225,225,222,.56));
+}
+.contacts-panorama-top {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+  margin-bottom: clamp(2rem, 3vw, 3rem);
+}
+.contacts-panorama-heading h2 {
+  font-size: clamp(3rem, 5.5vw, 6.5rem);
+  line-height: 1.02;
+  letter-spacing: -.06em;
+  margin: 0;
+}
+.contacts-panorama-heading .eyebrow { margin-bottom: 1.5rem; }
+.contacts-panorama-summary { min-width: 0; padding-top: 2.8rem; }
+.contacts-panorama-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.4rem); margin: 0; }
+.contacts-panorama-fact { min-width: 0; }
+.contacts-panorama-fact dt, .contacts-panorama-fact dd { min-width: 0; }
+.contacts-panorama-fact dt { border-bottom: 1px solid #aaa9a5; padding-bottom: .8rem; color: #41413f; font-size: .74rem; line-height: 1.4; }
+.contacts-panorama-fact dd { margin: 1rem 0 0; color: #171717; font-size: .88rem; line-height: 1.65; overflow-wrap: anywhere; }
+.contacts-panorama-fact a { text-underline-offset: 4px; }
+.contacts-panorama-fact dd .contacts-branch-link { display: block; width: fit-content; margin-top: .4rem; font-size: .74rem; line-height: 1.5; }
+.contacts-branch-qualifier { display: block; margin-top: .2rem; font-size: .74rem; }
+.contacts-panorama-hours { grid-template-columns: minmax(0, 1fr); margin-bottom: 1.65rem; }
+.contacts-panorama-branches { display: grid; gap: 1.65rem; }
+.contacts-panorama-branch { min-width: 0; }
+.contacts-panorama-branch + .contacts-panorama-branch { border-top: 1px solid #aaa9a5; padding-top: 1.65rem; }
+.contacts-branch-title { margin: 0 0 .9rem; color: #171717; font-size: .9rem; line-height: 1.35; }
+.contacts-panorama-details { display: flex; align-items: center; justify-content: space-between; gap: 1.3rem; margin-top: 1.65rem; }
+.contacts-panorama-details p { max-width: 420px; margin: 0; font-size: .75rem; line-height: 1.6; color: #44443f; }
+.contacts-panorama-details .btn { flex: 0 0 auto; padding: .85rem 1.1rem; }
+.contacts-panorama-info { margin-top: 1.4rem; }
+.contacts-panorama-info summary { cursor: pointer; max-width: 100%; }
+.contacts-panorama-info .contacts-panorama-facts { margin-top: 1rem; }
+.contacts-map-block { margin: 0; }
+.contacts-panorama-map {
+  position: relative;
+  height: clamp(402px, 32vw, 520px);
+  min-height: 402px;
+  overflow: hidden;
+  border: 1px solid #a9a9a4;
+  border-radius: 7px 7px 0 0;
+  background: #eeeee9;
+}
+.contacts-panorama-map .contacts-two-gis {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  border: 0;
+  filter: none;
+  /* Provider UI, logos and attribution are deliberately left unchanged. */
+}
+.contacts-map-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 1.15rem 1.3rem;
+  border: 1px solid #a9a9a4;
+  border-top: 0;
+  border-radius: 0 0 7px 7px;
+  background: rgba(246,246,242,.94);
+}
+.contacts-map-address p { margin: 0 0 .35rem; font-weight: 600; font-size: .9rem; color: #111; }
+.contacts-map-address span { display: block; max-width: 360px; font-size: .72rem; line-height: 1.5; color: #454540; }
+.contacts-map-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem; }
+.contacts-map-links > a:not(.btn) { font-size: .73rem; line-height: 1.6; }
+.contacts-map-links .btn { min-height: 44px; padding: .8rem 1rem; font-size: .75rem; }
+.contacts-map-unavailable { max-width: 440px; margin: 0 auto; padding: 3rem 1.5rem; font-size: .85rem; line-height: 1.7; }
+.contacts-panorama-note { margin: .85rem 0 0; max-width: 900px; color: #454540; font-size: .66rem; line-height: 1.65; }
+.contacts-panorama-note a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 1040px) {
+  .contacts-panorama-top { grid-template-columns: 1fr; gap: 1.8rem; }
+  .contacts-panorama-heading h2 { max-width: 720px; }
+  .contacts-panorama-summary { padding-top: 0; }
+}
+@media (max-width: 600px) {
+  .contacts-panorama-top { gap: 1.5rem; }
+  .contacts-panorama-heading h2 { font-size: clamp(2.6rem, 9.5vw, 3.6rem); }
+  .contacts-panorama-heading .eyebrow { margin-bottom: 1rem; }
+  .contacts-panorama-facts { grid-template-columns: 1fr; gap: 0; }
+  .contacts-panorama-fact { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; border-top: 1px solid #aaa9a5; padding-block: .9rem; }
+  .contacts-panorama-fact dt { border: 0; padding: 0; font-size: .74rem; }
+  .contacts-panorama-fact dd { margin: 0; min-width: 0; font-size: .88rem; overflow-wrap: anywhere; word-break: break-word; }
+  .contacts-panorama-fact dd .contacts-branch-link { max-width: 100%; overflow-wrap: anywhere; }
+  .contacts-panorama-branches { gap: 1.25rem; }
+  .contacts-panorama-branch + .contacts-panorama-branch { padding-top: 1.25rem; }
+  .contacts-panorama-details { align-items: start; flex-direction: column; gap: 1rem; margin-top: .8rem; }
+  .contacts-panorama-map { height: 402px; }
+  .contacts-map-actions { padding: 1rem; gap: 1rem; }
+  .contacts-map-links { gap: 1rem; width: 100%; }
+  .contacts-map-links .btn { width: 100%; }
+}
+
+/* The real MapGL canvas fills the same panoramic frame. No CSS map scaling. */
+.contacts-mapgl { position: relative; width: 100%; height: 100%; min-height: 400px; }
+.contacts-mapgl-canvas { width: 100%; height: 100%; min-height: 400px; }
+.contacts-mapgl-canvas:focus-visible { outline: 2px solid #111; outline-offset: -3px; }
+.contacts-mapgl .contacts-map-return-control {
+  min-height: 36px;
+  padding: .45rem .6rem;
+  border: 1px solid #242424;
+  border-radius: 3px;
+  background: #f6f6f2;
+  color: #111;
+  font: 600 .68rem/1 var(--font-sans, sans-serif);
+  letter-spacing: .02em;
+  cursor: pointer;
+}
+.contacts-mapgl .contacts-map-return-control:hover { background: #fff; }
+.contacts-mapgl .contacts-map-return-control:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.contacts-mapgl-canvas[hidden], .contacts-map-fallback[hidden], .contacts-map-status[hidden] { display: none !important; }
+.contacts-map-fallback, .contacts-map-noscript { position: absolute; inset: 0; }
+.contacts-map-status {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: .85rem 1.2rem;
+  margin: 0;
+  max-width: calc(100% - 3rem);
+  background: rgba(246,246,242,.96);
+  border: 1px solid #c3c3bd;
+  border-radius: 5px;
+  color: #222;
+  font-size: .78rem;
+  line-height: 1.6;
+  text-align: center;
+  pointer-events: none;
+}
+.contacts-mapgl[data-map-state="fallback"] .contacts-map-status { top: .7rem; transform: translateX(-50%); font-size: .7rem; }
+@media (max-width: 600px) {
+  .contacts-mapgl .contacts-map-return-control { min-height: 40px; padding-inline: .7rem; }
+}

@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import ts from 'typescript';
+
+const source = fs.readFileSync(new URL('../src/components/ui/halftone-wordmark-footer.tsx', import.meta.url), 'utf8');
+const helpers = source.split('// #region halftone')[1].split('// #endregion')[0];
+const code = ts.transpileModule(helpers, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+const context = { exports: {}, Math };
+vm.runInNewContext(code, context);
+const { hwfHex, hwfRadius, hwfStep, hwfWarmth, hwfFitSize } = context.exports;
+assert.deepEqual(Array.from(hwfHex('#111111')), [17, 17, 17]);
+assert.deepEqual(Array.from(hwfHex('#abc')), [170, 187, 204]);
+assert.equal(hwfHex('invalid'), null);
+assert.equal(hwfRadius(-1, 6), 0);
+assert.equal(hwfRadius(0, 6), 0);
+assert.equal(hwfRadius(2, 6), hwfRadius(1, 6));
+assert.equal(hwfWarmth(0, 0, 0, 0, 28), 0);
+assert.equal(hwfWarmth(100, 0, 0, 0, 28), 1);
+assert.equal(hwfFitSize(300, 900), 300);
+assert.equal(hwfFitSize(0, 900), 0);
+let state = [120, -30, 0, 0];
+for (let i = 0; i < 400; i++) state = hwfStep(...state, 20, 30, -100000, -100000, 0);
+assert.ok(Math.abs(state[0] - 20) < 0.001);
+assert.ok(Math.abs(state[1] - 30) < 0.001);
+const pushed = hwfStep(20, 30, 0, 0, 20, 30, 19, 30, 80);
+assert.ok(pushed[0] > 20);
+console.log('PASS: halftone colour parsing, radius coverage, fit, warmth, pointer push and spring return.');

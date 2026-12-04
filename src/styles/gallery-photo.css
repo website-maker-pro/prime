@@ -1,0 +1,36 @@
+/* The owner's supplied image decorates the section, not its portfolio covers. */
+.gallery-section.gallery-section--photo {
+  background: #d5d5d2;
+}
+.gallery-section--photo .gallery-backdrop {
+  z-index: 0;
+  pointer-events: none;
+}
+.gallery-section--photo .gallery-backdrop img {
+  object-position: center;
+}
+.gallery-section--photo .gallery-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Soft photo-wide protection, never a rectangular heading card. */
+  background: linear-gradient(180deg, rgba(213,213,210,.74), rgba(213,213,210,.68) 25%, rgba(213,213,210,.50) 65%, rgba(213,213,210,.60));
+}
+.gallery-section--photo .gallery-photo-content {
+  position: relative;
+  z-index: 1;
+}
+.gallery-section--photo .section-head h2 {
+  color: #111;
+  text-shadow: 0 1px 2px rgba(255,255,255,.28);
+}
+.gallery-section--photo :is(.section-intro, .eyebrow) {
+  color: #262626;
+  text-shadow: 0 1px 3px rgba(255,255,255,.4);
+}
+@media (max-width: 800px) {
+  .gallery-section--photo .gallery-backdrop img { object-position: 10% center; }
+  .gallery-section--photo .gallery-backdrop::after {
+    background: linear-gradient(180deg, rgba(213,213,210,.74), rgba(213,213,210,.68) 40%, rgba(213,213,210,.60));
+  }
+}

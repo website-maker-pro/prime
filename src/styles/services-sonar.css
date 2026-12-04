@@ -1,0 +1,101 @@
+/* Sonar belongs to the price section only; the opaque base still covers hero. */
+.services-section.services-section--sonar {
+  --line: rgba(232, 232, 229, .24);
+  --muted: #d4d4d1;
+  background: #090909;
+  color: #f5f5f2;
+}
+.services-section .services-sonar-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.services-section .services-sonar-content {
+  position: relative;
+  z-index: 1;
+}
+.services-section--sonar .section-head {
+  position: relative;
+  isolation: isolate;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
+}
+.services-section--sonar .section-head::before {
+  content: '';
+  position: absolute;
+  inset: -1rem;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(9, 9, 9, .46), rgba(9, 9, 9, .22) 62%, transparent);
+  pointer-events: none;
+}
+.services-section--sonar .section-intro,
+.services-section--sonar .eyebrow,
+.services-section--sonar .general-price-note {
+  color: #d4d4d1;
+}
+.services-section--sonar .price-panel {
+  padding: clamp(.85rem, 1.4vw, 1.4rem);
+  border: 1px solid rgba(232, 232, 229, .28);
+  border-radius: 12px;
+  background: linear-gradient(125deg, rgba(245, 245, 242, .035), rgba(245, 245, 242, .012) 42%, rgba(0, 0, 0, .055)), rgba(24, 24, 23, .66);
+  -webkit-backdrop-filter: blur(.85px);
+  backdrop-filter: blur(.85px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045), 0 12px 32px rgba(0, 0, 0, .14);
+}
+.services-section--sonar .price-panel[hidden] { display: none; }
+.services-section--sonar .price-panel + .price-panel {
+  padding-top: clamp(.85rem, 1.4vw, 1.4rem);
+}
+.services-section--sonar .price-category-head {
+  padding-bottom: 1rem;
+}
+.services-section--sonar :is(.price-name, .price-value, .price-category-head h3) {
+  color: #f5f5f2;
+  text-shadow: 0 1px 3px #000, 0 0 7px rgba(0, 0, 0, .7);
+}
+.services-section--sonar :is(.price-note, .price-category-head p) {
+  color: #e1e1de;
+  text-shadow: 0 1px 3px #000;
+}
+.services-section--sonar .price-row {
+  border-bottom-color: rgba(232, 232, 229, .22);
+}
+.services-section--sonar .price-book {
+  color: #f5f5f2;
+  text-shadow: 0 1px 3px #000;
+  text-decoration: none;
+}
+.services-section--sonar .price-tabs {
+  border-bottom-color: rgba(232, 232, 229, .26);
+}
+.services-section--sonar .price-tab {
+  color: #e4e4e1;
+  border-color: rgba(232, 232, 229, .34);
+  background: rgba(9, 9, 9, .44);
+}
+.services-section--sonar .price-tab:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .7);
+  background: rgba(33, 33, 33, .65);
+}
+.services-section--sonar .price-tab[aria-pressed='true'] {
+  color: #111;
+  background: rgba(245, 245, 242, .94);
+  border-color: rgba(245, 245, 242, .94);
+}
+.services-section--sonar .general-price-note {
+  text-shadow: 0 1px 3px #000;
+}
+@media (max-width: 600px) {
+  .services-section--sonar .price-panel {
+    padding: .8rem;
+    background-color: rgba(24, 24, 23, .68);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .services-section--sonar .price-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .services-section--sonar .price-value { min-width: 0; }
+}

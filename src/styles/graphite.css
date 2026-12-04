@@ -1,0 +1,172 @@
+/* Approved graphite interior theme. Intentionally excludes the hero and header. */
+:is(.services-section, .why-section, .gallery-section, .reviews-section, .contacts-section, .booking-section, .site-footer) {
+  --muted: #c0c3c4;
+  --line: #4c5154;
+  --section-ink: #f2f2ef;
+  position: relative;
+  isolation: isolate;
+  color: var(--section-ink);
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  color-scheme: dark;
+}
+
+:is(.services-section, .why-section, .gallery-section, .reviews-section, .contacts-section, .booking-section)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 92% 0%, rgba(255, 255, 255, .08), transparent 50%);
+}
+
+/* Solid bases keep each rising section opaque over the pinned first screen. */
+.services-section { background: #202224; }
+.why-section { background: #141617; }
+.gallery-section { background: #292c2e; }
+.reviews-section { background: #343739; }
+.contacts-section { background: #242729; }
+.booking-section { background: #1c1f21; }
+.site-footer { background: #111314; }
+
+.services-section::before {
+  background:
+    linear-gradient(90deg, transparent calc(100% - var(--gutter)), rgba(255, 255, 255, .04) calc(100% - var(--gutter)), transparent calc(100% - var(--gutter) + 1px)),
+    radial-gradient(ellipse at 86% 0%, rgba(255, 255, 255, .085), transparent 46%);
+}
+
+.why-section::before {
+  background:
+    radial-gradient(ellipse at 0% 15%, rgba(255, 255, 255, .075), transparent 55%),
+    repeating-linear-gradient(90deg, transparent 0 95px, rgba(255, 255, 255, .025) 95px 96px);
+}
+
+.gallery-section::before {
+  background: radial-gradient(ellipse at 100% 0%, rgba(255, 255, 255, .055), transparent 48%);
+}
+
+.reviews-section::before {
+  background:
+    linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, .035) 54%, transparent 72%),
+    radial-gradient(ellipse at 0% 100%, rgba(255, 255, 255, .045), transparent 60%);
+}
+
+.contacts-section::before {
+  background: radial-gradient(ellipse at 92% 0%, rgba(255, 255, 255, .085), transparent 55%);
+}
+
+/* A decorative crop of the supplied photo; the original hero remains untouched. */
+.booking-section::before {
+  left: 34%;
+  background:
+    linear-gradient(90deg, #1c1f21 0%, rgba(28, 31, 33, .89) 24%, rgba(28, 31, 33, .76) 57%, rgba(28, 31, 33, .72) 100%),
+    url('/media/prime-hero-user-provided.webp') center 44% / cover no-repeat;
+  filter: grayscale(1);
+}
+.booking-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 100% 8%, rgba(255, 255, 255, .075), transparent 45%);
+}
+
+:is(.services-section, .why-section, .gallery-section, .reviews-section, .contacts-section, .booking-section, .site-footer) :focus-visible {
+  outline: 2px solid #f2f2ef;
+  outline-offset: 4px;
+}
+
+.services-section .price-tab {
+  color: #c0c3c4;
+  border-color: #61686b;
+}
+.services-section .price-tab:hover {
+  color: #f2f2ef;
+  border-color: #c0c3c4;
+  background: rgba(255, 255, 255, .04);
+}
+.services-section .price-tab[aria-pressed='true'] {
+  color: #171819;
+  background: #f2f2ef;
+  border-color: #f2f2ef;
+}
+.services-section .price-book {
+  color: #f2f2ef;
+  border-bottom-color: #bfc3c4;
+}
+.services-section .price-book:hover { opacity: 1; border-bottom-color: #fff; }
+.services-section .price-value { color: #fff; }
+
+.why-section .eyebrow, .why-section .section-index { color: #c0c3c4; }
+.why-section .benefit { border-color: #4c5154; }
+.why-section .benefit-number { color: #b8bdbf; }
+.why-section .benefit p { color: #c0c3c4; }
+
+.gallery-section .gallery-tab {
+  color: #e0e2e2;
+  border-color: #72787b;
+}
+.gallery-section .gallery-tab:hover,
+.gallery-section .gallery-tab[aria-pressed='true'] {
+  background: #f2f2ef;
+  border-color: #f2f2ef;
+  color: #171819;
+}
+.gallery-section .gallery-image-wrap { background: #202224; }
+.gallery-section .gallery-tag {
+  color: #f2f2ef;
+  background: rgba(20, 22, 23, .94);
+  border: 1px solid #72787b;
+}
+.gallery-section .gallery-caption { color: #f2f2ef; }
+.gallery-section .gallery-caption small { color: #c0c3c4; }
+.gallery-section .gallery-image-fallback { color: #c0c3c4; }
+.reviews-section .reviews-placeholder {
+  background: rgba(15, 17, 18, .14);
+  border-color: #73797c;
+}
+
+.contacts-section .contact-list,
+.contacts-section .contact-row { border-color: #51575a; }
+.contacts-section .contact-value { color: #f2f2ef; }
+.contacts-section .map-panel { background: #d8d8d5; color-scheme: light; }
+.contacts-section .map-caption {
+  background: rgba(27, 30, 32, .97);
+  color: #e2e4e4;
+  border-top: 1px solid #51575a;
+}
+
+:is(.contacts-section, .booking-section) .btn--black {
+  background: #f2f2ef;
+  color: #171819;
+  border-color: #f2f2ef;
+}
+:is(.contacts-section, .booking-section) .btn--black:hover {
+  background: transparent;
+  color: #f2f2ef;
+}
+.contacts-section .btn--outline { color: #f2f2ef; border-color: #c0c3c4; }
+.contacts-section .btn--outline:hover { color: #171819; background: #f2f2ef; }
+.booking-section .booking-selected { color: #e2e4e4; }
+.booking-section .booking-social-link { color: #f2f2ef; }
+.booking-section .booking-social-icon {
+  color: #f2f2ef;
+  background: #282c2e;
+  border-color: #a3aaad;
+}
+.booking-section .booking-social-link:hover .booking-social-icon {
+  color: #171819;
+  background: #f2f2ef;
+  border-color: #f2f2ef;
+}
+.booking-section .booking-caption { max-width: 820px; }
+.site-footer .footer-bottom { color: #b8bdbf; }
+
+@media (max-width: 800px) {
+  .booking-section::before {
+    left: 0;
+    background:
+      linear-gradient(90deg, rgba(28, 31, 33, .96), rgba(28, 31, 33, .86)),
+      url('/media/prime-hero-user-provided.webp') 65% center / cover no-repeat;
+  }
+}

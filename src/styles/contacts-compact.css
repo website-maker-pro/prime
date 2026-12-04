@@ -1,0 +1,73 @@
+/* Compact contact layout only. Preserve the existing map canvas and provider UI. */
+.contacts--compact.contacts--panorama .contacts-panorama-top {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'heading branches' 'map branches';
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  row-gap: 1.5rem;
+  margin-bottom: 0;
+}
+.contacts--compact .contacts-panorama-heading { grid-area: heading; min-width: 0; }
+.contacts--compact .contacts-panorama-heading h2 { font-size: clamp(3rem, 4.6vw, 5.8rem); }
+.contacts--compact .contacts-compact-hours { margin: .8rem 0 0; font-size: .9375rem; line-height: 1.55; color: #33332f; }
+.contacts--compact.contacts--panorama .contacts-panorama-summary { grid-area: branches; padding-top: 0; }
+.contacts--compact .contacts-panorama-branches { gap: 1rem; }
+.contacts--compact.contacts--panorama .contacts-branch-card {
+  padding: clamp(1.2rem, 2vw, 1.65rem);
+  border: 1px solid rgba(113, 113, 107, .34);
+  border-radius: 20px;
+  background: rgba(250, 250, 247, .48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .64), 0 4px 16px rgba(0, 0, 0, .025);
+}
+.contacts--compact .contacts-branch-title { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.3; letter-spacing: -.03em; margin: 0 0 .8rem; overflow-wrap: anywhere; }
+.contacts--compact .contacts-branch-phone { display: inline-block; font-size: 1rem; line-height: 1.6; color: #30302d; text-underline-offset: 4px; }
+.contacts--compact .contacts-branch-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.15rem; }
+.contacts--compact .contacts-branch-actions .btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: .7rem .85rem;
+  font-size: .875rem;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+}
+.contacts--compact.contacts--panorama .contacts-panorama-info { margin-top: 1.15rem; border-top: 1px solid rgba(113, 113, 107, .24); }
+.contacts--compact .contacts-panorama-info > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 44px;
+  padding-top: .55rem;
+  list-style: none;
+  color: #41413b;
+  border-radius: 6px;
+}
+.contacts--compact .contacts-panorama-info > summary::-webkit-details-marker { display: none; }
+.contacts--compact .contacts-panorama-info > summary::marker { content: ''; }
+.contacts--compact .contacts-panorama-info > summary:focus-visible { outline: 2px solid #171717; outline-offset: 4px; }
+.contacts--compact .contacts-details-chevron { flex: 0 0 auto; font-size: 1.25rem; transition: transform .18s ease; }
+.contacts--compact .contacts-panorama-info[open] .contacts-details-chevron { transform: rotate(180deg); }
+.contacts--compact.contacts--panorama .contacts-panorama-info .contacts-panorama-facts { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: .8rem; }
+.contacts--compact .contacts-panorama-info .contacts-panorama-fact { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; border: 0; padding: 0; }
+.contacts--compact .contacts-panorama-info .contacts-panorama-fact dt { border: 0; padding: 0; }
+.contacts--compact .contacts-panorama-info .contacts-panorama-fact dd { margin: 0; }
+.contacts--compact .contacts-map-block { grid-area: map; min-width: 0; }
+.contacts--compact .contacts-panorama-map { border-radius: 20px 20px 0 0; }
+.contacts--compact .contacts-map-actions { align-items: flex-start; padding: 1rem 1.15rem; border-radius: 0 0 20px 20px; gap: 1rem; }
+.contacts--compact .contacts-map-address { min-width: 0; }
+.contacts--compact .contacts-map-address span { max-width: none; }
+.contacts--compact .contacts-map-links { gap: .7rem; }
+.contacts--compact .contacts-map-links .btn { font-size: .875rem; }
+@media (max-width: 1040px) {
+  .contacts--compact.contacts--panorama .contacts-panorama-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'heading' 'branches' 'map'; grid-template-rows: auto; gap: 1.5rem; }
+}
+@media (max-width: 600px) {
+  .contacts--compact .contacts-panorama-heading h2 { font-size: clamp(2.6rem, 9.5vw, 3.6rem); }
+  .contacts--compact .contacts-branch-title { font-size: 1.25rem; }
+  .contacts--compact .contacts-map-actions { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contacts--compact .contacts-details-chevron { transition: none; }
+}

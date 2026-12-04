@@ -1,0 +1,48 @@
+---
+import { displayBranches } from '../config/business';
+import { BOOKING_FALLBACK_HREF } from '../lib/booking';
+import '../styles/hero-branches.css';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <figure class="hero-media">
+    <img
+      src="/media/prime-hero-user-provided.webp"
+      alt="Интерьер парикмахерской ПРАЙМ: зеркала, рабочие места, чёрные кресла и светлый мраморный пол"
+      width="2048"
+      height="1536"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </figure>
+
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <p class="hero-kicker">ПАРИКМАХЕРСКАЯ В ТОМСКЕ</p>
+      <h1 id="hero-title">ТВОЙ СТИЛЬ. <br />ТВОИ ПРАВИЛА.</h1>
+      <p class="hero-subtitle">Профессиональные стрижки, окрашивание и уход за волосами для мужчин и женщин в Томске</p>
+      <p class="hero-line">Твой образ начинается в ПРАЙМ</p>
+      <div class="hero-branches" aria-label="Адреса для онлайн-записи">
+        {displayBranches.map((branch) => (
+          <article class="hero-branch" data-branch-id={branch.id}>
+            <p class="hero-branch__address">{branch.addressShort}</p>
+            <div class="hero-branch__footer">
+              <a
+                class="hero-branch__booking"
+                href={branch.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Онлайн-запись <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn--light" href={BOOKING_FALLBACK_HREF} data-booking-trigger aria-haspopup="dialog" aria-controls="branch-booking-dialog">Записаться на стрижку <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--hero-outline" href="#services">Посмотреть услуги <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+
+</section>

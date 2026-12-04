@@ -1,0 +1,92 @@
+/* Content stays visible until JavaScript has a working observer and arms a target. */
+[data-reveal].reveal-ready {
+  --reveal-duration: 590ms;
+  opacity: 0;
+  transform: translate3d(0, 40px, 0) scale(.98);
+  transition-property: opacity, transform;
+  transition-duration: var(--reveal-duration);
+  transition-timing-function: cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: auto;
+}
+
+[data-reveal][data-reveal-kind='title'].reveal-ready,
+[data-reveal][data-reveal-kind='text'].reveal-ready {
+  --reveal-duration: 470ms;
+}
+
+[data-reveal][data-reveal-kind='media'].reveal-ready {
+  --reveal-duration: 770ms;
+}
+
+/* Embedded map/WebGL surfaces only fade; they never receive a CSS transform. */
+[data-reveal='fade'].reveal-ready,
+[data-reveal][data-reveal-kind='fade'].reveal-ready {
+  transform: none;
+}
+
+[data-reveal].reveal-ready.is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-reveal-done {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+
+/* Only existing decorative layers move. Sections and sticky parents remain static. */
+[data-reveal-scene].scene-reveal-ready .section-backdrop,
+[data-reveal-scene].scene-reveal-ready .services-sonar-field,
+.booking-section[data-reveal-scene].scene-reveal-ready::before {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 770ms cubic-bezier(.2, .7, .2, 1), transform 810ms cubic-bezier(.2, .7, .2, 1);
+  will-change: auto;
+}
+
+[data-reveal-scene].scene-reveal-ready .section-backdrop img {
+  transform: scale(1.03);
+  transition: transform 810ms cubic-bezier(.2, .7, .2, 1);
+  will-change: auto;
+}
+
+[data-reveal-scene].is-scene-visible .section-backdrop,
+[data-reveal-scene].is-scene-visible .services-sonar-field,
+.booking-section[data-reveal-scene].is-scene-visible::before {
+  opacity: 1;
+  transform: none;
+  will-change: opacity, transform;
+}
+
+[data-reveal-scene].is-scene-visible .section-backdrop img {
+  transform: scale(1);
+  will-change: transform;
+}
+
+[data-reveal-scene].is-scene-done .section-backdrop,
+[data-reveal-scene].is-scene-done .services-sonar-field,
+.booking-section[data-reveal-scene].is-scene-done::before,
+[data-reveal-scene].is-scene-done .section-backdrop img {
+  will-change: auto;
+}
+
+/* This reveal supersedes the older always-on motion at the user's reduced setting. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].reveal-ready,
+  [data-reveal].reveal-ready.is-visible,
+  [data-reveal].is-reveal-done,
+  [data-reveal-scene].scene-reveal-ready .section-backdrop,
+  [data-reveal-scene].scene-reveal-ready .section-backdrop img,
+  [data-reveal-scene].scene-reveal-ready .services-sonar-field,
+  .booking-section[data-reveal-scene].scene-reveal-ready::before {
+    opacity: 1 !important;
+    transform: none !important;
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+    will-change: auto !important;
+  }
+}

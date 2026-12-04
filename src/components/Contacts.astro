@@ -1,0 +1,77 @@
+---
+import { branches, displayBranches, primaryBranchDetails } from '../config/business';
+import TwoGisMap from './TwoGisMap.astro';
+import '../styles/contacts-panorama.css';
+import '../styles/contacts-compact.css';
+import '../styles/contacts-two-maps.css';
+const sharedHours = displayBranches.every((branch) => branch.hours === displayBranches[0].hours)
+  ? displayBranches[0].hours : '';
+---
+<section class="contacts-section contacts--panorama contacts--compact contacts--two-maps section-pad" id="contacts" aria-labelledby="contacts-title" data-reveal-scene>
+  <div class="section-backdrop contacts-backdrop" aria-hidden="true">
+    <img src="/media/contacts-silver-background.webp" alt="" width="2688" height="1152" loading="lazy" decoding="async" />
+  </div>
+  <div class="container">
+    <div class="contacts-panorama-top">
+      <div class="contacts-panorama-heading" data-reveal>
+        <p class="eyebrow">ПРАЙМ • КОНТАКТЫ</p>
+        <h2 id="contacts-title">Найди своё <br />место.</h2>
+        <p class="contacts-panorama-note">{branches.length} филиала в Томске.</p>
+        {sharedHours && <p class="contacts-compact-hours">{sharedHours}</p>}
+      </div>
+    </div>
+    <div class="contacts-map-grid" data-reveal-group>
+      {displayBranches.map((branch) => {
+        const helpId = `prime-2gis-help-${branch.id}`;
+        return <figure class="contacts-map-block" data-reveal="fade" data-branch-id={branch.id} aria-labelledby={`contact-${branch.id}`}>
+          <div class="contacts-panorama-map">
+            <TwoGisMap map={branch.map} instanceId={`prime-2gis-map-${branch.id}`} addressLabel={branch.addressShort} helpId={helpId} />
+          </div>
+          <figcaption class="contacts-map-actions">
+            <div class="contacts-map-address">
+              <h3 class="contacts-map-title" id={`contact-${branch.id}`}>{branch.addressShort}</h3>
+              <a class="contacts-map-phone" href={branch.phoneHref} aria-label={`Позвонить: ${branch.addressShort}`}>{branch.phoneDisplay}</a>
+              <span id={helpId} aria-live="polite">Колёсико изменяет масштаб. На телефоне перетаскивайте карту одним пальцем, а двумя пальцами меняйте масштаб.</span>
+            </div>
+            <div class="contacts-map-links">
+              <a class="btn btn--black" href={branch.map.routeUrl} target="_blank" rel="noopener noreferrer" aria-label={`Построить маршрут: ${branch.addressShort}`}>Построить маршрут <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--outline" href={branch.bookingUrl} target="_blank" rel="noopener noreferrer" aria-label={`Записаться: ${branch.addressShort}, ${branch.bookingProvider}`}>Записаться <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="contacts-panorama-info" data-branch-id={branch.id}>
+              <summary>Подробнее о филиале <span class="contacts-details-chevron" aria-hidden="true">⌄</span></summary>
+              <dl class="contacts-panorama-facts">
+                <div class="contacts-panorama-fact">
+                  <dt>Полный адрес</dt>
+                  <dd>{branch.address}</dd>
+                </div>
+                {!sharedHours && <div class="contacts-panorama-fact">
+                  <dt>Время работы</dt>
+                  <dd>{branch.hours}</dd>
+                </div>}
+                {branch.email && <div class="contacts-panorama-fact">
+                  <dt>Email</dt>
+                  <dd><a href={`mailto:${branch.email}`}>{branch.email}</a></dd>
+                </div>}
+                <div class="contacts-panorama-fact">
+                  <dt>Как добраться</dt>
+                  <dd>{branch.landmark}<span class="contacts-branch-qualifier">{branch.parking}</span></dd>
+                </div>
+                {branch.id === branches[0].id && <>
+                  <div class="contacts-panorama-fact">
+                    <dt>Услуги и удобства</dt>
+                    <dd class="contacts-branch-qualifier">Сведения для филиала на Красноармейской, 135.</dd>
+                  </div>
+                  {primaryBranchDetails.map((detail) => <div class="contacts-panorama-fact">
+                    <dt>{detail.label}</dt>
+                    <dd>{detail.values.join(' · ')}{detail.note && <span class="contacts-branch-qualifier">{detail.note}</span>}</dd>
+                  </div>)}
+                </>}
+              </dl>
+            </details>
+          </figcaption>
+        </figure>;
+      })}
+    </div>
+    <noscript><p class="contacts-panorama-note">Адреса, подробности и ссылки на маршруты доступны без JavaScript. Для управления картами включите JavaScript.</p></noscript>
+  </div>
+</section>

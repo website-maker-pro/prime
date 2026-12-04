@@ -1,0 +1,29 @@
+---
+import { displayBranches } from '../config/business';
+import '../styles/branch-booking.css';
+---
+<dialog id="branch-booking-dialog" class="branch-picker" aria-labelledby="branch-picker-title" aria-describedby="branch-picker-description">
+  <div class="branch-picker__header">
+    <p class="branch-picker__eyebrow">ПРАЙМ • ОНЛАЙН-ЗАПИСЬ</p>
+    <button type="button" class="branch-picker__close" data-branch-picker-close aria-label="Закрыть выбор филиала">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
+    <h2 id="branch-picker-title">В какой филиал<br />записаться?</h2>
+    <p id="branch-picker-description">Выбери адрес. Услугу, мастера и время можно выбрать в сервисе записи.</p>
+    <p class="branch-picker__service" data-branch-picker-service hidden></p>
+  </div>
+  <div class="branch-picker__options">
+    {displayBranches.map((branch) => (
+      <a class="branch-booking-option" href={branch.bookingUrl} target="_blank" rel="noopener noreferrer" data-branch-booking-id={branch.id}>
+        <span class="branch-booking-option__copy">
+          <span class="branch-booking-option__address">{branch.addressShort}</span>
+          <span class="branch-booking-option__provider">Онлайн-запись · {branch.bookingProvider}</span>
+        </span>
+        <span class="branch-booking-option__action">Записаться <span aria-hidden="true">↗</span></span>
+      </a>
+    ))}
+  </div>
+</dialog>
+<script>
+  import '../scripts/branch-booking';
+</script>

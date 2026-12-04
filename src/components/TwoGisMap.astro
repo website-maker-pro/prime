@@ -1,0 +1,69 @@
+---
+import { business, type BusinessMap } from '../config/business';
+
+interface Props {
+  map?: BusinessMap;
+  instanceId?: string;
+  addressLabel?: string;
+  helpId?: string;
+}
+
+const {
+  map = business.twoGis,
+  instanceId = 'prime-2gis-map',
+  addressLabel = 'Красноармейская, 135',
+  helpId = 'prime-2gis-help',
+} = Astro.props;
+const configured = Boolean(import.meta.env.PUBLIC_TWO_GIS_MAPGL_KEY);
+const options = {
+  pos: { ...map.center, zoom: map.zoom },
+  opt: { city: map.city, card: ['name'] },
+  org: map.firmId,
+};
+const fallbackUrl = `https://widgets.2gis.com/widget?type=firmsonmap&options=${encodeURIComponent(JSON.stringify(options))}`;
+---
+
+<div
+  class="contacts-mapgl"
+  data-two-gis-map
+  data-map-state="idle"
+  data-key-configured={configured ? 'true' : 'false'}
+  data-authorized={map.commercialUseConfirmed ? 'true' : 'false'}
+  data-firm-id={map.firmId}
+  data-city={map.city}
+  data-help-id={helpId}
+  data-longitude={map.center.lon}
+  data-latitude={map.center.lat}
+  data-initial-zoom={map.zoom}
+>
+  <div
+    id={instanceId}
+    class="contacts-mapgl-canvas"
+    tabindex="0"
+    role="region"
+    aria-label={`Интерактивная карта 2ГИС: ПРАЙМ на ${addressLabel}`}
+    aria-describedby={helpId}
+  ></div>
+  <p class="contacts-map-status" role="status" data-map-status>Загружаем карту 2ГИС…</p>
+  <iframe
+    class="contacts-two-gis contacts-map-fallback"
+    title={`Резервная карта 2ГИС: ПРАЙМ, ${addressLabel}`}
+    data-fallback-src={fallbackUrl}
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen
+    hidden
+  ></iframe>
+  <noscript>
+    <iframe
+      class="contacts-two-gis contacts-map-noscript"
+      src={fallbackUrl}
+      title={`Карта 2ГИС без собственного MapGL-клиента: ПРАЙМ, ${addressLabel}`}
+      loading="lazy"
+      allowfullscreen
+    ></iframe>
+  </noscript>
+</div>
+<script>
+  import '../scripts/two-gis-map';
+</script>

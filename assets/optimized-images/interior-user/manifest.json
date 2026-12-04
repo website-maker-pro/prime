@@ -1,0 +1,104 @@
+[
+  {
+    "id": "prime-interior-user-01",
+    "attachment": "pasted_file_UuKh6q_image.png",
+    "width": 892,
+    "height": 1198,
+    "bytes": 123676,
+    "type": "image"
+  },
+  {
+    "id": "prime-interior-user-02",
+    "attachment": "pasted_file_SOcIMO_image.png",
+    "width": 1599,
+    "height": 1197,
+    "bytes": 229662,
+    "type": "image"
+  },
+  {
+    "id": "prime-interior-user-03",
+    "attachment": "pasted_file_KBIFBN_image.png",
+    "width": 640,
+    "height": 819,
+    "bytes": 89390,
+    "type": "image"
+  },
+  {
+    "id": "prime-interior-video-01",
+    "attachment": "прайм.MOV",
+    "type": "video",
+    "bytes": 2855384,
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "avg_frame_rate": "30/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "avg_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "7.333333"
+      }
+    }
+  },
+  {
+    "id": "prime-interior-video-02",
+    "attachment": "проайм2.MOV",
+    "type": "video",
+    "bytes": 4578542,
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "avg_frame_rate": "30/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "avg_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "11.733333"
+      }
+    }
+  },
+  {
+    "id": "prime-interior-video-03",
+    "attachment": "прайм1.MOV",
+    "type": "video",
+    "bytes": 6325780,
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "avg_frame_rate": "30/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "avg_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "17.233333"
+      }
+    }
+  }
+]

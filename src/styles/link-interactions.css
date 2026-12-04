@@ -1,0 +1,71 @@
+/* Small, monochrome cues for genuinely interactive text; never for headings. */
+:is(.main-nav, .mobile-nav, .footer-links, .footer-group, .contacts-panorama-fact, .contacts-map-actions, .gallery-source) a:not(.btn):not(.wordmark) {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  text-decoration: none;
+  transition: transform .24s var(--ease), opacity .24s var(--ease);
+}
+:is(.main-nav, .mobile-nav, .footer-links, .footer-group, .contacts-panorama-fact, .contacts-map-actions, .gallery-source) a:not(.btn):not(.wordmark)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .28s var(--ease);
+  pointer-events: none;
+}
+:is(.main-nav, .mobile-nav, .footer-links, .footer-group, .contacts-panorama-fact, .contacts-map-actions, .gallery-source) a:not(.btn):not(.wordmark):is(:focus-visible, .is-current)::after {
+  transform: scaleX(1);
+}
+.main-nav a.is-current, .mobile-nav a.is-current { opacity: 1; }
+.main-nav a.is-current::after, .mobile-nav a.is-current::after { height: 2px; }
+.mobile-nav a:not(.btn) { width: fit-content; }
+.header-book.is-current { background: #fff; color: #111; text-shadow: none; }
+.btn > span[aria-hidden='true'] { display: inline-block; transition: transform .25s var(--ease); }
+.btn:focus-visible > span[aria-hidden='true'] { transform: translate(2px, -2px); }
+.wordmark > .brand-logo { transition: transform .3s var(--ease); }
+:is(.price-tab, .gallery-tab, .price-book, .booking-social-link, .menu-toggle) {
+  transition: transform .24s var(--ease), box-shadow .24s var(--ease), background-color .24s var(--ease), color .24s var(--ease), border-color .24s var(--ease);
+}
+.booking-social-label { position: relative; padding-bottom: 3px; }
+.booking-social-label::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s var(--ease);
+}
+.booking-social-link:focus-visible .booking-social-label::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.main-nav, .mobile-nav, .footer-links, .footer-group, .contacts-panorama-fact, .contacts-map-actions, .gallery-source) a:not(.btn):not(.wordmark):hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  :is(.main-nav, .mobile-nav, .footer-links, .footer-group, .contacts-panorama-fact, .contacts-map-actions, .gallery-source) a:not(.btn):not(.wordmark):hover::after { transform: scaleX(1); }
+  .btn:hover > span[aria-hidden='true'] { transform: translate(3px, -3px); }
+  .wordmark:hover > .brand-logo { transform: rotate(-6deg); }
+  :is(.price-tab, .gallery-tab, .price-book):hover { transform: translateY(-2px); }
+  .booking-social-link:hover .booking-social-label::after { transform: scaleX(1); }
+  .booking-social-link:hover .booking-social-icon { box-shadow: 0 5px 16px rgba(0,0,0,.15); }
+  .menu-toggle:hover { background: rgba(255,255,255,.12); }
+}
+:is(.main-nav, .mobile-nav, .footer-links, .footer-group, .contacts-panorama-fact, .contacts-map-actions) a:not(.wordmark):active,
+:is(.btn, .price-tab, .gallery-tab, .price-book, .booking-social-link, .menu-toggle):active { transform: translateY(0) scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  :is(.main-nav, .mobile-nav, .footer-links, .footer-group, .contacts-panorama-fact, .contacts-map-actions, .gallery-source) a:not(.btn):not(.wordmark),
+  :is(.main-nav, .mobile-nav, .footer-links, .footer-group, .contacts-panorama-fact, .contacts-map-actions, .gallery-source) a::after,
+  :is(.btn, .price-tab, .gallery-tab, .price-book, .booking-social-link, .menu-toggle),
+  .btn > span[aria-hidden='true'], .wordmark > .brand-logo, .booking-social-label::after, .booking-social-icon {
+    transition: none !important;
+    animation: none !important;
+  }
+  :is(.main-nav, .mobile-nav, .footer-links, .footer-group, .contacts-panorama-fact, .contacts-map-actions, .gallery-source) a:not(.btn):not(.wordmark):is(:hover, :active),
+  :is(.btn, .price-tab, .gallery-tab, .price-book, .booking-social-link, .menu-toggle):is(:hover, :active),
+  .btn:is(:hover, :focus-visible) > span[aria-hidden='true'], .wordmark:hover > .brand-logo { transform: none; }
+}

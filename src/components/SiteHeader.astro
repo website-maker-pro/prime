@@ -1,0 +1,51 @@
+---
+import '../styles/link-interactions.css';
+import { BOOKING_FALLBACK_HREF } from '../lib/booking';
+const links = [
+  { href: '#top', label: 'Главная' },
+  { href: '#services', label: 'Услуги и цены' },
+  { href: '#gallery', label: 'Наши работы' },
+  { href: '#contacts', label: 'Контакты' },
+];
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="#top" aria-label="ПРАЙМ — на главную">
+      <img class="brand-logo" src="/media/prime-emblem.png" alt="" width="44" height="44" decoding="async" /><span>PRIME</span>
+    </a>
+    <nav class="main-nav desktop-nav" aria-label="Основная навигация">
+      {links.map((item) => <a href={item.href} aria-current={item.href === '#top' ? 'location' : undefined}>{item.label}</a>)}
+    </nav>
+    <a class="btn btn--black header-book desktop-book" href={BOOKING_FALLBACK_HREF} data-booking-trigger aria-haspopup="dialog" aria-controls="branch-booking-dialog">Записаться <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+      <span class="menu-glyph" aria-hidden="true"></span>
+    </button>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильная навигация" hidden>
+      {links.map((item) => <a href={item.href} aria-current={item.href === '#top' ? 'location' : undefined}>{item.label}</a>)}
+      <a class="btn btn--black" href={BOOKING_FALLBACK_HREF} data-booking-trigger aria-haspopup="dialog" aria-controls="branch-booking-dialog">Записаться <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<script>
+  import '../scripts/link-interactions';
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Открыть меню' : 'Закрыть меню');
+    if (nav) nav.hidden = isOpen;
+  });
+  nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    if (nav) nav.hidden = true;
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'Открыть меню');
+  }));
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !nav || nav.hidden) return;
+    nav.hidden = true;
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'Открыть меню');
+    toggle?.focus();
+  });
+</script>
