@@ -1,52 +1,45 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { GalleryCategory, GalleryItem } from '../data/gallery';
+import {
+  DEFAULT_GALLERY_CATEGORIES,
+  type GalleryCategory,
+  type GalleryCategoryConfig,
+  type GalleryItem,
+} from '../data/gallery';
 import { useRevealScope } from '../hooks/useRevealScope';
+import { useSiteContent } from '../hooks/useSiteContent';
 import GalleryLightbox from './GalleryLightbox';
 import '../styles/gallery-carousel.css';
 
 type GalleryProps = { items: GalleryItem[] };
 type Selection = GalleryCategory | 'all';
-type Cover = {
-  category: GalleryCategory;
-  photoId: string;
-  tag: string;
-  caption: [string, string];
-};
-
-// Source order and the mobile grid follow the approved preview exactly.
-const covers: Cover[] = [
-  { category: 'interior', photoId: 'prime-interior-user-01', tag: 'Интерьер', caption: ['Пространство', 'для своего стиля'] },
-  { category: 'men', photoId: 'prime-men-01', tag: 'Мужской зал', caption: ['Точность', 'в деталях'] },
-  { category: 'beard', photoId: 'prime-styling-beard-01', tag: 'Укладка и борода', caption: ['Укладка', 'и борода'] },
-  { category: 'women', photoId: 'prime-women-04', tag: 'Женский зал', caption: ['Новая', 'форма'] },
-  { category: 'color', photoId: 'prime-color-01', tag: 'Окрашивание', caption: ['Цвет', 'с характером'] },
-];
 
 function CategoryCover({ cover, item, available, onOpen }: {
-  cover: Cover;
+  cover: GalleryCategoryConfig;
   item?: GalleryItem;
   available: boolean;
-  onOpen: (cover: Cover, button: HTMLButtonElement) => void;
+  onOpen: (cover: GalleryCategoryConfig, button: HTMLButtonElement, activeItem?: GalleryItem) => void;
 }) {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [item?.src]);
 
+  const previewSrc = item?.mediaType === 'video' ? (item.poster || item.src) : item?.src;
+
   return (
     <button
       type="button"
-      className={`gallery-mosaic-cover gallery-mosaic-cover--${cover.category}`}
-      data-gallery-category={cover.category}
+      className={`gallery-mosaic-cover gallery-mosaic-cover--${cover.id}`}
+      data-gallery-category={cover.id}
       data-gallery-photo={item?.id}
       data-reveal
       data-reveal-kind="media"
       disabled={!available}
-      aria-label={`Посмотреть ${cover.category === 'interior' ? 'фотографии и видео' : 'фотографии'}: ${item?.categoryLabel || cover.tag}`}
-      onClick={(event) => onOpen(cover, event.currentTarget)}
+      aria-label={`Посмотреть ${cover.id === 'interior' ? 'фотографии и видео' : 'фотографии'}: ${item?.categoryLabel || cover.tag}`}
+      onClick={(event) => onOpen(cover, event.currentTarget, item)}
     >
-      {item && !failed ? (
+      {item && previewSrc && !failed ? (
         <img
           className="gallery-mosaic-image"
-          src={item.src}
+          src={previewSrc}
           alt={item.alt}
           width={item.width}
           height={item.height}
@@ -70,7 +63,11 @@ function CategoryCover({ cover, item, available, onOpen }: {
   );
 }
 
-export default function Gallery({ items }: GalleryProps) {
+export default function Gallery({ items: initialItems }: GalleryProps) {
+  const { content, loaded } = useSiteContent();
+  const items = loaded ? content.gallery.items : initialItems;
+  const covers = loaded ? content.gallery.categories : DEFAULT_GALLERY_CATEGORIES;
+
   const [selection, setSelection] = useState<Selection>('men');
   const [dialogIndex, setDialogIndex] = useState(0);
   const [open, setOpen] = useState(false);
@@ -83,13 +80,13 @@ export default function Gallery({ items }: GalleryProps) {
   const closeViewer = useCallback(() => setOpen(false), []);
   const changePhoto = useCallback((index: number) => setDialogIndex(index), []);
 
-  const openCategory = (cover: Cover, button: HTMLButtonElement) => {
-    const categoryItems = items.filter((item) => item.category === cover.category);
+  const openCategory = (cover: GalleryCategoryConfig, button: HTMLButtonElement, activeItem?: GalleryItem) => {
+    const categoryItems = items.filter((item) => item.category === cover.id);
     if (!categoryItems.length) return;
     openerRef.current = button;
-    setSelection(cover.category);
-    // Open the actual photo clicked, while keeping every category photo navigable.
-    setDialogIndex(Math.max(0, categoryItems.findIndex((item) => item.id === cover.photoId)));
+    setSelection(cover.id);
+    const targetIndex = activeItem ? categoryItems.findIndex((item) => item.id === activeItem.id) : -1;
+    setDialogIndex(Math.max(0, targetIndex));
     setOpen(true);
   };
 
@@ -97,9 +94,11 @@ export default function Gallery({ items }: GalleryProps) {
     <div className="gallery-widget gallery-widget--mosaic" ref={revealRef}>
       <div className="gallery-mosaic-grid" data-reveal-group aria-label="Направления галереи">
         {covers.map((cover) => {
-          const categoryItems = items.filter((item) => item.category === cover.category);
-          const item = categoryItems.find((photo) => photo.id === cover.photoId) || categoryItems[0];
-          return <CategoryCover key={cover.category} cover={cover} item={item} available={categoryItems.length > 0} onOpen={openCategory} />;
+          const categoryItems = items.filter((item) => item.category === cover.id);
+          const item = (cover.photoId ? categoryItems.find((photo) => photo.id === cover.photoId) : undefined)
+            || categoryItems.find((photo) => photo.mediaType !== 'video')
+            || categoryItems[0];
+          return <CategoryCover key={cover.id} cover={cover} item={item} available={categoryItems.length > 0} onOpen={openCategory} />;
         })}
       </div>
       <button

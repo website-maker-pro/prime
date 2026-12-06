@@ -16,8 +16,8 @@ import '../styles/branch-booking.css';
     {displayBranches.map((branch) => (
       <a class="branch-booking-option" href={branch.bookingUrl} target="_blank" rel="noopener noreferrer" data-branch-booking-id={branch.id}>
         <span class="branch-booking-option__copy">
-          <span class="branch-booking-option__address">{branch.addressShort}</span>
-          <span class="branch-booking-option__provider">Онлайн-запись · {branch.bookingProvider}</span>
+          <span class="branch-booking-option__address" data-live-branch-address>{branch.addressShort}</span>
+          <span class="branch-booking-option__provider" data-live-branch-provider>Онлайн-запись · {branch.bookingProvider}</span>
         </span>
         <span class="branch-booking-option__action">Записаться <span aria-hidden="true">↗</span></span>
       </a>

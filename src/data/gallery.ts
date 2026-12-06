@@ -1,6 +1,21 @@
 import { assetUrl } from '../lib/asset';
 
-export type GalleryCategory = 'men' | 'beard' | 'women' | 'color' | 'interior';
+export type GalleryCategory = string;
+
+export type GalleryCategoryConfig = {
+  id: GalleryCategory;
+  tag: string;
+  caption: [string, string];
+  photoId?: string;
+};
+
+export const DEFAULT_GALLERY_CATEGORIES: GalleryCategoryConfig[] = [
+  { id: 'interior', photoId: 'prime-interior-user-01', tag: 'Интерьер', caption: ['Пространство', 'для своего стиля'] },
+  { id: 'men', photoId: 'prime-men-01', tag: 'Мужской зал', caption: ['Точность', 'в деталях'] },
+  { id: 'beard', photoId: 'prime-styling-beard-01', tag: 'Укладка и борода', caption: ['Укладка', 'и борода'] },
+  { id: 'women', photoId: 'prime-women-04', tag: 'Женский зал', caption: ['Новая', 'форма'] },
+  { id: 'color', photoId: 'prime-color-01', tag: 'Окрашивание', caption: ['Цвет', 'с характером'] },
+];
 
 export type GalleryItem = {
   id: string;

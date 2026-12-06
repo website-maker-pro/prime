@@ -21,12 +21,12 @@ if (business.maxUrl) activeChannels.push({ label: 'MAX', href: business.maxUrl }
       </div>
       {displayBranches.map((branch) => <section class="footer-group footer-branch" data-branch-id={branch.id} data-reveal>
           <h3>{branch.id === 'kirova-58' ? 'Филиал на Кирова' : 'Филиал на Красноармейской'}</h3>
-          <p>{branch.addressShort}</p>
-          <a href={branch.phoneHref}>{branch.phoneDisplay}</a>
-          <a href={branch.bookingUrl} target="_blank" rel="noopener noreferrer">Онлайн-запись в {branch.bookingProvider} ↗</a>
+          <p data-live-branch-address>{branch.addressShort}</p>
+          <a href={branch.phoneHref} data-live-branch-phone>{branch.phoneDisplay}</a>
+          <a href={branch.bookingUrl} data-live-branch-booking data-live-booking-format="provider" target="_blank" rel="noopener noreferrer">Онлайн-запись в {branch.bookingProvider} ↗</a>
         </section>)}
     </div>
-    {sharedHours && <p class="footer-hours" data-reveal>{sharedHours} · оба филиала</p>}
+    {sharedHours && <p class="footer-hours" data-live-shared-hours-footer data-reveal>{sharedHours} · оба филиала</p>}
     <nav class="footer-links footer-strip" aria-label="Навигация и связь в подвале" data-reveal>
       <a href="#services">Услуги и цены</a>
       <a href="#gallery">Наши работы</a>

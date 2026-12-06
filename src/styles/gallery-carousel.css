@@ -5,6 +5,7 @@
   grid-template-columns: 1.22fr 1fr 1fr;
   grid-template-areas: "interior men beard" "interior women color";
   grid-template-rows: repeat(2, clamp(240px, 25vw, 320px));
+  grid-auto-rows: clamp(240px, 25vw, 320px);
   gap: 14px;
 }
 

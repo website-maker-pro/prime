@@ -18,7 +18,7 @@ const sharedHours = displayBranches.every((branch) => branch.hours === displayBr
         <p class="eyebrow">ПРАЙМ • КОНТАКТЫ</p>
         <h2 id="contacts-title">Найди своё <br />место.</h2>
         <p class="contacts-panorama-note">{branches.length} филиала в Томске.</p>
-        {sharedHours && <p class="contacts-compact-hours">{sharedHours}</p>}
+        {sharedHours && <p class="contacts-compact-hours" data-live-shared-hours>{sharedHours}</p>}
       </div>
     </div>
     <div class="contacts-map-grid" data-reveal-group>
@@ -30,20 +30,20 @@ const sharedHours = displayBranches.every((branch) => branch.hours === displayBr
           </div>
           <figcaption class="contacts-map-actions">
             <div class="contacts-map-address">
-              <h3 class="contacts-map-title" id={`contact-${branch.id}`}>{branch.addressShort}</h3>
-              <a class="contacts-map-phone" href={branch.phoneHref} aria-label={`Позвонить: ${branch.addressShort}`}>{branch.phoneDisplay}</a>
+              <h3 class="contacts-map-title" id={`contact-${branch.id}`} data-live-branch-address>{branch.addressShort}</h3>
+              <a class="contacts-map-phone" href={branch.phoneHref} data-live-branch-phone aria-label={`Позвонить: ${branch.addressShort}`}>{branch.phoneDisplay}</a>
               <span id={helpId} aria-live="polite">Колёсико изменяет масштаб. На телефоне перетаскивайте карту одним пальцем, а двумя пальцами меняйте масштаб.</span>
             </div>
             <div class="contacts-map-links">
               <a class="btn btn--black" href={branch.map.routeUrl} target="_blank" rel="noopener noreferrer" aria-label={`Построить маршрут: ${branch.addressShort}`}>Построить маршрут <span aria-hidden="true">↗</span></a>
-              <a class="btn btn--outline" href={branch.bookingUrl} target="_blank" rel="noopener noreferrer" aria-label={`Записаться: ${branch.addressShort}, ${branch.bookingProvider}`}>Записаться <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--outline" href={branch.bookingUrl} data-live-branch-booking target="_blank" rel="noopener noreferrer" aria-label={`Записаться: ${branch.addressShort}, ${branch.bookingProvider}`}>Записаться <span aria-hidden="true">↗</span></a>
             </div>
             <details class="contacts-panorama-info" data-branch-id={branch.id}>
               <summary>Подробнее о филиале <span class="contacts-details-chevron" aria-hidden="true">⌄</span></summary>
               <dl class="contacts-panorama-facts">
                 <div class="contacts-panorama-fact">
                   <dt>Полный адрес</dt>
-                  <dd>{branch.address}</dd>
+                  <dd data-live-branch-full-address>{branch.address}</dd>
                 </div>
                 {!sharedHours && <div class="contacts-panorama-fact">
                   <dt>Время работы</dt>
@@ -55,7 +55,7 @@ const sharedHours = displayBranches.every((branch) => branch.hours === displayBr
                 </div>}
                 <div class="contacts-panorama-fact">
                   <dt>Как добраться</dt>
-                  <dd>{branch.landmark}<span class="contacts-branch-qualifier">{branch.parking}</span></dd>
+                  <dd data-live-branch-landmark>{branch.landmark}<span class="contacts-branch-qualifier">{branch.parking}</span></dd>
                 </div>
                 {branch.id === branches[0].id && <>
                   <div class="contacts-panorama-fact">

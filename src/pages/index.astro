@@ -8,11 +8,14 @@ import '../styles/services-sonar.css';
 import '../styles/gallery-photo.css';
 import '../styles/controls-glass.css';
 import '../styles/readability.css';
+import '../styles/cms-live.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import Hero from '../components/Hero.astro';
+import PromoBanner from '../components/PromoBanner';
 import PriceList from '../components/PriceList';
 import { SonarGrid } from '../components/ui/sonar-grid';
 import Gallery from '../components/Gallery';
+import LiveReviews from '../components/LiveReviews';
 import Contacts from '../components/Contacts.astro';
 import Booking from '../components/Booking';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -84,6 +87,7 @@ const socialImage = siteMeta.ogImageUrl.trim();
   <body>
     <a class="skip-link" href="#main">Перейти к содержанию</a>
     <main id="main">
+      <PromoBanner client:load />
       <div class="hero-scene" id="top">
         <div class="hero-sticky">
           <SiteHeader />
@@ -136,6 +140,7 @@ const socialImage = siteMeta.ogImageUrl.trim();
           <Gallery client:load items={galleryItems} />
         </div>
       </section>
+      <LiveReviews client:load />
       <Contacts />
       <div class="booking-scene" id="booking">
         <div class="booking-sticky">
@@ -146,6 +151,7 @@ const socialImage = siteMeta.ogImageUrl.trim();
     <SiteFooter />
     <BranchBookingDialog />
     <script>
+      import '../scripts/live-content';
       import '../scripts/smooth-scroll';
       import '../scripts/booking-scroll';
       import '../scripts/hero-scroll';

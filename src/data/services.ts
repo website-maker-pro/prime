@@ -3,12 +3,14 @@ export type PriceItem = {
   name: string;
   price: string;
   note?: string;
+  hidden?: boolean;
 };
 
 export type PriceCategory = {
   id: string;
   name: string;
   intro?: string;
+  hidden?: boolean;
   items: PriceItem[];
 };
 
