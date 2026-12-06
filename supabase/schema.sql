@@ -9,6 +9,10 @@ create table if not exists public.site_content (
 
 alter table public.site_content enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant select on table public.site_content to anon, authenticated;
+grant insert, update, delete on table public.site_content to authenticated;
+
 drop policy if exists "Public can read site content" on public.site_content;
 create policy "Public can read site content"
   on public.site_content
